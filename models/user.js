@@ -2,9 +2,11 @@ const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/associationDbtest')
 const userSchema= new mongoose.Schema({
     username:String,
+    name:String,
     email:String,
     age:Number,
-    post:[{
+    password:String,
+    posts:[{
         type : mongoose.Schema.Types.ObjectId,
          ref :'Post'}]
 })

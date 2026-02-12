@@ -8,6 +8,10 @@ const postSchema= new mongoose.Schema({
     date:{
         type:Date,
         default:Date.now()
-    }
+    },
+    content:String,
+    likes:[
+        {type:mongoose.Schema.Types.ObjectId,ref :"user"}
+    ]
 })
 module.exports= mongoose.model('Post',postSchema)

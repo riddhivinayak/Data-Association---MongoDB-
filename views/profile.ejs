@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+
+<h1>Welcome to your profile, <%= user.name %>!</h1>
+
+<h3>Create a Post</h3>
+<form action="/createpost" method="POST">
+  <textarea 
+    name="content" 
+    rows="5" 
+    cols="40"
+    placeholder="What's on your mind..."
+    required
+  ></textarea>
+  <br><br>
+  <button type="submit">Create Post</button>
+</form>
+
+<hr>
+
+<h3>Your Posts</h3>
+
+<% if (!user.posts || user.posts.length === 0) { %>
+  <p>No posts yet.</p>
+<% } else { %>
+
+  <% user.posts.forEach(function(post){ %>
+    
+    <div style="border:1px solid black; padding:10px; margin-bottom:10px;">
+      
+      <p><%= post.content %></p>
+      <a href="/like/<%= post._id %>">Like</a>
+      <a href="/delete/<%= post._id %>">
+        Delete
+      </a>
+
+    </div>
+
+  <% }) %>
+
+<% } %>
+
+</body>
+</html>
